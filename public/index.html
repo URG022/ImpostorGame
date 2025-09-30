@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impostor: Futbolistas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1A0033 0%, #2D1B69 50%, #4A148C 100%);
+            min-height: 100vh;
+            color: #E0E0E0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #FFFFFF;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            color: #F0F8FF;
+        }
+
+        .card {
+            background: rgba(30, 30, 30, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(103, 58, 183, 0.3);
+            color: #E0E0E0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #E0E0E0;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #4A148C;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(40, 40, 40, 0.8);
+            color: #E0E0E0;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #673AB7;
+            box-shadow: 0 0 0 3px rgba(103, 58, 183, 0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, #673AB7 0%, #9C27B0 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid #673AB7;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(103, 58, 183, 0.4);
+            background: linear-gradient(135deg, #9C27B0 0%, #673AB7 100%);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .players-list {
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 2px solid rgba(103, 58, 183, 0.3);
+        }
+
+        .players-list h3 {
+            color: #E0E0E0;
+            margin-bottom: 10px;
+        }
+
+        .players-list ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+        }
+
+        .players-list li {
+            background: rgba(60, 60, 60, 0.8);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 4px solid #673AB7;
+            font-weight: 500;
+            border: 2px solid rgba(103, 58, 183, 0.3);
+            color: #E0E0E0;
+        }
+
+        .admin-player {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.2) 100%) !important;
+            border-left: 4px solid #FFD700 !important;
+            border: 2px solid rgba(255, 215, 0, 0.5) !important;
+            color: #FFD700 !important;
+            font-weight: bold !important;
+        }
+
+        #chat {
+            height: 300px;
+            overflow-y: auto;
+            border: 2px solid #4A148C;
+            border-radius: 8px;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.8);
+            margin: 15px 0;
+        }
+
+        #messages {
+            list-style: none;
+        }
+
+        #messages li {
+            background: rgba(60, 60, 60, 0.8);
+            margin: 8px 0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #673AB7;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(103, 58, 183, 0.3);
+            color: #E0E0E0;
+        }
+
+        .message-input {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .message-input input {
+            flex: 1;
+        }
+
+        .message-input button {
+            width: auto;
+            padding: 12px 20px;
+        }
+
+        #role {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .role-crew {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            border: 3px solid #1B5E20;
+        }
+
+        .role-impostor {
+            background: linear-gradient(135deg, #F44336 0%, #C62828 100%);
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            border: 3px solid #B71C1C;
+        }
+
+        .voting-section {
+            background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);
+            border: 3px solid #673AB7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .vote-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .vote-option {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            border: 2px solid #e1e5e9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .vote-option:hover {
+            border-color: #673AB7;
+            background: #E1BEE7;
+        }
+
+        .vote-option input[type="radio"] {
+            margin-right: 10px;
+            width: auto;
+        }
+
+        .game-controls {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 8px;
+            border: 2px solid rgba(103, 58, 183, 0.3);
+        }
+
+        .game-controls button {
+            margin: 0 10px;
+            padding: 12px 20px;
+            font-size: 14px;
+        }
+
+        .next-game-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+        }
+
+        .next-game-section button {
+            background: linear-gradient(135deg, #673AB7 0%, #9C27B0 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid #4A148C;
+            transition: all 0.3s ease;
+        }
+
+        .next-game-section button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(103, 58, 183, 0.4);
+            background: linear-gradient(135deg, #9C27B0 0%, #673AB7 100%);
+        }
+
+        .game-section {
+            display: none;
+        }
+
+        .end-section {
+            display: none;
+            text-align: center;
+            background: linear-gradient(135deg, #673AB7 0%, #9C27B0 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            border: 3px solid #4A148C;
+        }
+
+        .end-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-left: 4px solid #dc3545;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .players-list ul {
+                grid-template-columns: 1fr;
+            }
+
+            .vote-options {
+                grid-template-columns: 1fr;
+            }
+
+            .message-input {
+                flex-direction: column;
+            }
+
+            .message-input button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            input,
+            button {
+                font-size: 14px;
+                padding: 10px 12px;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Scroll personalizado */
+        #chat::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #chat::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        #chat::-webkit-scrollbar-thumb {
+            background: #673AB7;
+            border-radius: 3px;
+        }
+
+        #chat::-webkit-scrollbar-thumb:hover {
+            background: #9C27B0;
+        }
+    </style>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚽ Impostor: Futbolistas</h1>
+            <p>Descubre quién es el impostor en este emocionante juego multijugador</p>
+        </div>
+
+        <div id="lobby" class="card">
+            <h2>🏟️ Crear o Unirse a Partida</h2>
+
+            <div id="createRoomSection">
+                <h3>🎮 Crear Nueva Sala</h3>
+                <div class="form-group">
+                    <label for="createRoomCode">Código de Sala:</label>
+                    <input id="createRoomCode" placeholder="Ej: ABC123" maxlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="createPlayerName">Tu Nombre:</label>
+                    <input id="createPlayerName" placeholder="Tu nombre de jugador">
+                </div>
+                <div class="form-group">
+                    <label for="maxPlayers">Jugadores (2-10):</label>
+                    <select id="maxPlayers">
+                        <option value="2">2 jugadores</option>
+                        <option value="3">3 jugadores</option>
+                        <option value="4" selected>4 jugadores</option>
+                        <option value="5">5 jugadores</option>
+                        <option value="6">6 jugadores</option>
+                        <option value="7">7 jugadores</option>
+                        <option value="8">8 jugadores</option>
+                        <option value="9">9 jugadores</option>
+                        <option value="10">10 jugadores</option>
+                    </select>
+                </div>
+                <button onclick="createRoom()">🎮 Crear Sala</button>
+            </div>
+
+            <div id="joinRoomSection">
+                <h3>🚀 Unirse a Sala Existente</h3>
+                <div class="form-group">
+                    <label for="joinRoomCode">Código de Sala:</label>
+                    <input id="joinRoomCode" placeholder="Ej: ABC123" maxlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="joinPlayerName">Tu Nombre:</label>
+                    <input id="joinPlayerName" placeholder="Tu nombre de jugador">
+                </div>
+                <button onclick="joinRoom()">🚀 Unirse a Sala</button>
+            </div>
+
+            <div id="players" class="players-list"></div>
+        </div>
+
+        <div id="game" class="game-section card">
+            <div id="role"></div>
+
+            <div class="game-controls">
+                <button id="newRoundBtn" onclick="newRound()">🔄 Nueva Ronda</button>
+            </div>
+        </div>
+
+        <div id="end" class="end-section">
+            <div id="endContent"></div>
+        </div>
+    </div>
+
+
+    <script>
+        const socket = io();
+        let roomCode, myRole, maxPlayers = 4;
+
+        function createRoom() {
+            roomCode = document.getElementById('createRoomCode').value.toUpperCase() || 'ABC123';
+            const playerName = document.getElementById('createPlayerName').value || 'Jugador';
+            maxPlayers = parseInt(document.getElementById('maxPlayers').value);
+            socket.emit('createRoom', { roomCode, playerName, maxPlayers });
+        }
+
+        function joinRoom() {
+            roomCode = document.getElementById('joinRoomCode').value.toUpperCase() || 'ABC123';
+            const playerName = document.getElementById('joinPlayerName').value || 'Jugador';
+            socket.emit('joinRoom', { roomCode, playerName });
+        }
+
+        socket.on('joined', (data) => {
+            roomCode = data.roomCode;
+            maxPlayers = data.maxPlayers;
+            const isCreator = data.isCreator;
+
+            // Ocultar secciones de crear/unirse
+            document.getElementById('createRoomSection').style.display = 'none';
+            document.getElementById('joinRoomSection').style.display = 'none';
+
+            if (isCreator) {
+                // Mostrar mensaje de creador
+                const creatorMessage = document.createElement('div');
+                creatorMessage.className = 'creator-message';
+                creatorMessage.innerHTML = `🎮 Sala creada - Esperando ${maxPlayers} jugadores para iniciar automáticamente`;
+                creatorMessage.style.cssText = `
+                    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+                    color: white;
+                    padding: 10px 15px;
+                    border-radius: 8px;
+                    margin: 10px 0;
+                    font-weight: bold;
+                    text-align: center;
+                    border: 2px solid #1B5E20;
+                `;
+                document.querySelector('.card').insertBefore(creatorMessage, document.querySelector('.card').firstChild);
+            }
+        });
+
+        socket.on('playerList', (data) => {
+            const players = data.players;
+            const maxPlayers = data.maxPlayers;
+            const playersList = document.getElementById('players');
+            playersList.innerHTML = `<h3>👥 Jugadores Conectados (${players.length}/${maxPlayers}):</h3><ul>` +
+                players.map(p => `<li>${p.name}</li>`).join('') + '</ul>';
+
+            // Mostrar progreso
+            if (players.length < maxPlayers) {
+                const progressMessage = document.createElement('div');
+                progressMessage.className = 'progress-message';
+                progressMessage.innerHTML = `⏳ Esperando ${maxPlayers - players.length} jugador(es) más para iniciar automáticamente...`;
+                progressMessage.style.cssText = `
+                    background: linear-gradient(135deg, #4A148C 0%, #673AB7 100%);
+                    color: #E0E0E0;
+                    padding: 10px 15px;
+                    border-radius: 8px;
+                    margin: 10px 0;
+                    font-weight: bold;
+                    text-align: center;
+                    border: 2px solid #9C27B0;
+                `;
+
+                // Remover mensaje anterior si existe
+                const existingProgress = document.querySelector('.progress-message');
+                if (existingProgress) existingProgress.remove();
+
+                document.querySelector('.card').appendChild(progressMessage);
+            }
+        });
+
+        socket.on('gameStarted', (data) => {
+            console.log('gameStarted recibido:', data);
+            document.getElementById('lobby').style.display = 'none';
+            document.getElementById('game').style.display = 'block';
+            myRole = data.roles[socket.id]; // Solo ve su rol
+            console.log('Mi rol asignado:', myRole);
+            const roleEl = document.getElementById('role');
+
+            if (myRole === 'Impostor') {
+                roleEl.textContent = '🕵️ Eres el IMPOSTOR - ¡No te descubran!';
+                roleEl.className = 'role-impostor';
+            } else {
+                roleEl.textContent = `⚽ Eres ${myRole} - ¡Descubre al impostor!`;
+                roleEl.className = 'role-crew';
+            }
+
+            // Mostrar botón de nueva ronda inmediatamente
+            document.getElementById('newRoundBtn').style.display = 'inline';
+            console.log('Botón nueva ronda mostrado');
+        });
+
+        function sendMessage() {
+            const msg = document.getElementById('messageInput').value;
+            if (msg) {
+                socket.emit('sendMessage', { roomCode, message: msg });
+                document.getElementById('messageInput').value = '';
+            }
+        }
+
+        socket.on('newMessage', (data) => {
+            const li = document.createElement('li');
+            li.textContent = `${data.name}: ${data.message}`;
+            document.getElementById('messages').appendChild(li);
+            document.getElementById('chat').scrollTop = document.getElementById('chat').scrollHeight;
+        });
+
+        function newRound() {
+            console.log('newRound() llamado, roomCode:', roomCode);
+            if (roomCode) {
+                console.log('Enviando evento newRound al servidor');
+                socket.emit('newRound', roomCode);
+            } else {
+                console.error('No hay código de sala');
+            }
+        }
+
+        socket.on('gameEnded', (data) => {
+            const endContent = document.getElementById('endContent');
+            endContent.innerHTML = `
+                <h2>🏆 ${data.result}</h2>
+                <p><strong>🕵️ Impostores:</strong> ${data.impostors.join(', ')}</p>
+                <p>Presiona "Nueva Ronda" para jugar otra vez</p>
+            `;
+            document.getElementById('end').style.display = 'block';
+            document.getElementById('game').style.display = 'none';
+        });
+
+        // Manejo de errores
+        socket.on('error', (message) => {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error';
+            errorDiv.textContent = message;
+            document.querySelector('.card').insertBefore(errorDiv, document.querySelector('.card').firstChild);
+            setTimeout(() => errorDiv.remove(), 5000);
+        });
+
+        // Nueva ronda - limpiar botones
+        socket.on('newRound', () => {
+            // Limpiar botones de control
+            document.getElementById('newRoundBtn').style.display = 'none';
+        });
+
+        // Desconectar de la sala
+        socket.on('disconnectFromRoom', () => {
+            // Limpiar variables
+            roomCode = null;
+            myRole = null;
+            maxPlayers = 4;
+            
+            // Resetear interfaz
+            document.getElementById('end').style.display = 'none';
+            document.getElementById('lobby').style.display = 'block';
+            document.getElementById('game').style.display = 'none';
+            
+            // Mostrar secciones de crear/unirse
+            document.getElementById('createRoomSection').style.display = 'block';
+            document.getElementById('joinRoomSection').style.display = 'block';
+            
+            // Limpiar lista de jugadores
+            document.getElementById('players').innerHTML = '';
+            
+            // Limpiar mensajes
+            const progressMessage = document.querySelector('.progress-message');
+            if (progressMessage) progressMessage.remove();
+            
+            const creatorMessage = document.querySelector('.creator-message');
+            if (creatorMessage) creatorMessage.remove();
+        });
+
+        // Enter para enviar mensaje
+        document.getElementById('messageInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+
+</html>
